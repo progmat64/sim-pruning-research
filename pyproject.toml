@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sim-pruning-research"
+version = "0.1.0"
+description = "Integrated Gradients and Neuron-Level Attribution for attention ablation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.5",
+    "transformers==4.54.1",
+    "huggingface-hub==0.34.3",
+    "accelerate>=1.0",
+    "safetensors>=0.5.3",
+    "numpy>=1.26",
+    "scipy>=1.15",
+]
+
+[project.optional-dependencies]
+dev = ["pyright>=1.1.405", "ruff>=0.9"]
+
+[tool.pyright]
+include = ["sim_pruning"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+reportDeprecated = "warning"
+
+[project.scripts]
+sim-pruning = "sim_pruning.run_attention:main"
+sim-pruning-validate = "sim_pruning.validate_refinement:main"
+sim-pruning-admit = "sim_pruning.admit_models:main"
+
+[tool.setuptools.packages.find]
+include = ["sim_pruning", "sim_pruning.*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "ANN201", "RUF100"]
